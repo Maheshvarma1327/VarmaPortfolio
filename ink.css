@@ -1,0 +1,69 @@
+:root{--red:#b72c20;--ink:#1d1b18;--paper:#f3ead8}
+body{background:var(--paper);color:var(--ink)}
+main{background:var(--paper) url(ink.png) center/cover;overflow:hidden;position:relative}
+header,section,details{border-color:#281c153b}
+header{position:relative;z-index:2}
+.logo,.seal{color:#fff7e6;background:var(--red);font: bold 21px Georgia;letter-spacing:-2px;transform:rotate(-4deg);padding:6px 5px;border:2px solid var(--red);box-shadow:inset 0 0 0 1px #fff4db}
+.seal{display:none}
+h1,h2,h3,summary{font-family:Georgia,'Times New Roman',serif}
+h1{font-size:clamp(50px,8vw,165px);letter-spacing:.02em;line-height:.94;margin:25px 0}
+h1 span,small,a:hover,summary:hover,summary:after{color:var(--red)}
+p{color:#484138}
+.btn,button{color:var(--ink);background:#f6efdfcf;border-color:currentColor;border-radius:0}
+.btn.primary,.btn:hover,button:hover,.primary:hover,header .btn{background:var(--red);color:white;border-color:var(--red)}
+.bottom{color:white;text-shadow:0 1px 4px black;position:relative}
+main:before{content:'';position:absolute;inset:78% 0 0;background:linear-gradient(transparent,#161410e8);pointer-events:none}
+.intro{position:relative;z-index:1}
+#draw{display:none;background:none;border:0;padding:10px 0;width:min(39vw,550px);text-align:left;color:var(--ink)}
+.ready #draw{display:block}
+.ready .intro .links{display:none}
+.sword{display:block;position:relative;height:44px;transform:rotate(-4deg);margin-bottom:13px;transition:transform .45s}
+.sword i{position:absolute;display:block}
+.grip{width:25%;height:34%;top:26%;background:repeating-linear-gradient(45deg,#181513 0 5px,transparent 5px 10px),repeating-linear-gradient(-45deg,#161312 0 5px,#b3864d 5px 10px);border:2px solid #171310;border-left:6px solid #91612d;border-radius:5px}
+.grip:after{content:'';position:absolute;width:8px;height:36px;right:-5px;top:50%;transform:translateY(-50%);background:linear-gradient(90deg,#432c13,#d3ac61,#282115);border-radius:5px}
+.steel,.saya{left:25%;width:75%;top:26%;height:46%;border-radius:0 0 100% 0}
+.steel{background:linear-gradient(#373637,#aab2b6 46%,white 51%,#596065);border-bottom:1px solid #757575}
+.saya{background:linear-gradient(#100f0d,#403b36 30%,#0d0c0b 68%);border-left:9px double #ac8040;transition:transform .85s cubic-bezier(.6,0,.2,1)}
+#draw b{font:14px monospace;text-transform:uppercase;letter-spacing:.2em;border-bottom:1px solid var(--red);padding-bottom:5px}
+#draw:hover .saya{transform:translateX(7%)}
+#draw.drawing .saya{transform:translateX(185%)}
+.drawing .sword{animation:slash 1.25s forwards}
+@keyframes slash{60%{transform:translateX(-8%) rotate(-8deg)}85%{transform:translate(40%,-120%) rotate(-37deg) scale(3);opacity:1}100%{transform:translate(90%,-320%) rotate(-45deg) scale(4);opacity:0}}
+.opened .intro .links{animation:rise .7s both}
+#contact{background:linear-gradient(90deg,#161310fa,#161310ae),url(ink.png) center/cover;color:var(--paper)}
+#about img{border-radius:0;box-shadow:-12px 12px var(--red)}
+.waiting{opacity:0;transform:translateY(38px)}
+section>*{transition:opacity .75s,transform .8s cubic-bezier(.2,.65,.25,1)}
+details[open] p{animation:rise .55s both}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+main{background:linear-gradient(180deg,#f4ecdb 0%,#f4ecdb 34%,transparent 62%),url(ink.png) 78% bottom/auto 63% no-repeat,var(--paper)}
+.intro{margin:4vh 0 auto;padding:0 0 24vh}h1{font-size:clamp(44px,13vw,95px);margin:18px 0}#draw{width:min(72vw,400px)}.sword{margin-bottom:4px}.intro .links{margin-top:18px}header{padding:18px 0}.intro small{font-size:12px}.bottom{padding-bottom:23px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.intro{animation-fill-mode:backwards}#draw.drawing b{opacity:0}@media(max-aspect-ratio:1/1){main{background-position:center,89% bottom}}
+main{isolation:isolate}
+.scenery{position:absolute;inset:0;background:inherit;z-index:-2;transform-origin:76% 53%}
+#wind{position:fixed;inset:0;pointer-events:none;z-index:3;width:100%;height:100%}
+#draw{touch-action:pan-y}
+#draw.drag .saya{transition:none;transform:translateX(var(--pull))}
+#draw:not(.drawing) .grip{animation:glow 2s infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 8px #d24b21)}}
+#pause{background:#100d0ac9;color:white;border:1px solid #fff8;font:12px monospace;padding:8px;letter-spacing:0}
+.bottom{z-index:4}
+#projects{position:relative;isolation:isolate;overflow:hidden}
+#projects details{transition:none}
+#projects:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#f3ead8 32%,#f3ead8aa),url(ink.png) right center/cover;opacity:.38;z-index:-1;transform:translateY(var(--offset,0)) scale(1.2)}
+#projects h2:after{content:'';display:block;background:#b72c20;height:9px;width:65%;margin-top:15px;clip-path:polygon(0 25%,60% 0,100% 57%,76% 55%,87% 82%,5% 100%);transform-origin:left;transform:scaleX(var(--stroke,1))}
+.opened:after{content:'';position:absolute;z-index:5;width:160vw;height:5px;top:50%;left:-30vw;background:white;box-shadow:0 0 16px 6px #ee301a;animation:cut .55s forwards;pointer-events:none}
+@keyframes cut{from{transform:rotate(-28deg) scaleX(0)}40%{transform:rotate(-28deg)}to{transform:rotate(-28deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.opened:after{display:none}}
+#contact{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+#contact .email:first-of-type{font-size:clamp(17px,2.1vw,38px);overflow-wrap:anywhere}
+#messageForm{background:#f7eedc;color:#261e17;padding:clamp(20px,3vw,48px);border-top:5px solid var(--red)}
+#messageForm h3{margin:0 0 24px;font-size:32px}
+#messageForm label{display:block;font-size:15px;margin:16px 0}
+#messageForm input,#messageForm textarea{display:block;width:100%;margin-top:5px;padding:12px;background:#fffaf0;border:1px solid #968773;color:#211b16;font:16px/1.45 Arial;resize:vertical}
+#messageForm :focus-visible{outline:2px solid var(--red);outline-offset:3px}
+#messageForm p,#messageForm output{font-size:15px;line-height:1.5;display:block;margin:14px 0 0}
+#messageForm .links{margin-top:18px;gap:10px}
+#messageForm button{padding:14px;letter-spacing:.06em}
+@media(max-width:900px){#contact{grid-template-columns:100%;gap:40px}}
